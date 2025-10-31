@@ -77,3 +77,17 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
             "backhand_type",
         ]
         extra_kwargs = {"avatar": {"required": False}}
+
+
+class ChatMessageSerializer(serializers.Serializer):
+    """Serializer for sending messages to the chatbot"""
+    message = serializers.CharField(required=True, max_length=1000)
+
+
+class ChatSessionSerializer(serializers.ModelSerializer):
+    """Serializer for chat session data"""
+    class Meta:
+        from .models import ChatSession
+        model = ChatSession
+        fields = ["id", "status", "messages", "extracted_data", "created_at", "updated_at"]
+        read_only_fields = ["id", "created_at", "updated_at"]

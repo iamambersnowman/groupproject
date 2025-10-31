@@ -144,3 +144,10 @@ CORS_ALLOW_ALL_ORIGINS = True
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# OpenAI API Configuration
+# Set this in your environment variables or django settings
+# For local development, you can add it here temporarily, but prefer environment variables
+# Example: export OPENAI_API_KEY='your-api-key-here'
+import os
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', None)
+

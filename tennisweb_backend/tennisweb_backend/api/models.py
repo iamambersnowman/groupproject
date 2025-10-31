@@ -34,3 +34,22 @@ class Profile(models.Model):
 
 	def __str__(self):
 		return f"Profile({self.user.username})"
+
+
+class ChatSession(models.Model):
+	"""Stores chatbot conversation state for profile onboarding"""
+	STATUS_CHOICES = (
+		("active", "Active"),
+		("completed", "Completed"),
+		("abandoned", "Abandoned"),
+	)
+
+	user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="chat_session")
+	status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="active")
+	messages = models.JSONField(default=list)  # Store conversation history as list of {role, content}
+	extracted_data = models.JSONField(default=dict, blank=True)  # Store extracted profile fields
+	created_at = models.DateTimeField(auto_now_add=True)
+	updated_at = models.DateTimeField(auto_now=True)
+
+	def __str__(self):
+		return f"ChatSession({self.user.username} - {self.status})"
